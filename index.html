@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revision · English 7 · Units 1–4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --ink:#1f2430; --muted:#6b7280; --line:#e7e2d9;
+  --ok:#1f9d55; --okbg:#e6f6ec; --bad:#d64545; --badbg:#fdecec;
+  --u0:#2b59c3; --u1:#e0782c; --u2:#2f9e8f; --u3:#c2410c; --u4:#7c3aed; --u5:#be185d;
+  --acc:var(--u0);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+header{background:var(--ink);color:#fff;padding:18px 24px 0;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+.top h1{margin:0;font-size:24px;font-weight:900;letter-spacing:.2px}
+.top h1 small{display:block;font-size:14px;font-weight:600;opacity:.7}
+.total{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.bar{width:180px;height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#7ee2a8;transition:width .4s}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:14px auto 0;scrollbar-width:none}
+nav button{border:0;background:transparent;color:#cfd3dc;font:inherit;font-weight:800;font-size:16px;padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
+nav button span{font-weight:600;font-size:13px;opacity:.75;margin-left:6px}
+nav button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.hero{background:var(--card);border-radius:20px;padding:26px 28px;border-left:10px solid var(--acc);margin-bottom:22px;box-shadow:0 1px 0 var(--line)}
+.hero h2{margin:0 0 4px;font-size:30px;font-weight:900;color:var(--acc)}
+.hero p{margin:4px 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--bg);border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700}
+details{background:var(--card);border-radius:16px;margin-bottom:14px;border:1px solid var(--line);overflow:hidden}
+summary{cursor:pointer;padding:14px 20px;font-weight:800;font-size:19px;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--acc);transition:transform .2s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+summary .tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px}
+.rule{padding:0 22px 18px}
+.rule p{margin:8px 0}
+.rule .ex{background:#f3f6ff;border-left:4px solid var(--acc);padding:8px 14px;border-radius:8px;margin:8px 0;font-weight:600}
+.rule .warn{background:#fff6e5;border-left:4px solid #f0a020;padding:8px 14px;border-radius:8px;margin:8px 0}
+.rule table{border-collapse:collapse;margin:8px 0;width:100%}
+.rule td,.rule th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.rule th{background:#f7f5f1}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;padding:0 22px 18px}
+.words div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+.words b{font-weight:800}
+.words span{color:var(--muted);text-align:right}
+.ex-card{background:var(--card);border-radius:18px;padding:22px 24px;margin:18px 0;border:1px solid var(--line)}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ex-head h3{margin:0;font-size:21px;font-weight:900}
+.ex-head h3 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--acc);color:#fff;margin-right:10px;font-size:17px}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 12px 42px}
+.score{font-weight:900;font-size:16px;background:var(--bg);border-radius:99px;padding:4px 14px;white-space:nowrap}
+.item{padding:12px 0;border-top:1px solid #f0ece4;display:flex;gap:12px;align-items:flex-start}
+.item:first-of-type{border-top:0}
+.num{flex:0 0 28px;font-weight:800;color:var(--muted)}
+.body{flex:1}
+.q{font-weight:700;margin-bottom:8px}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--acc);margin:0 4px;text-align:center;color:var(--acc);font-weight:900}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 16px;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+select,input[type=text]{font:inherit;font-size:17px;font-weight:700;padding:7px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;min-width:230px;color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--acc)}
+.right-f{border-color:var(--ok)!important;background:var(--okbg)!important}
+.wrong-f{border-color:var(--bad)!important;background:var(--badbg)!important}
+.fix{display:block;margin-top:6px;color:var(--ok);font-weight:800;font-size:15px}
+.line{min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;background:#fcfbf8}
+.line.right-f,.line.wrong-f{border-style:solid}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.w{font:inherit;font-size:16px;font-weight:800;background:#fff;border:2px solid var(--acc);color:var(--acc);border-radius:10px;padding:5px 12px;cursor:pointer}
+.line .w{background:var(--acc);color:#fff}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:10px 20px;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:hover{filter:brightness(1.07)}
+.result{background:var(--card);border-radius:20px;padding:28px;text-align:center;margin-top:20px;border:3px solid var(--acc);display:none}
+.result .big{font-size:56px;font-weight:900;color:var(--acc);line-height:1}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.ucard{background:var(--card);border-radius:18px;padding:20px;border-top:8px solid;cursor:pointer;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.15s}
+.ucard:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.ucard h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.ucard p{margin:0;color:var(--muted);font-size:15px}
+.ucard .pg{font-weight:800;font-size:13px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.tips{background:var(--card);border-radius:18px;padding:20px 24px;margin-top:20px;border:1px solid var(--line)}
+.tips li{margin:4px 0}
+.toTop{text-align:center;margin:30px 0 10px}
+@media (max-width:640px){
+  body{font-size:16px} main{padding:14px} .hint{margin-left:0} select,input[type=text]{min-width:0;width:100%}
+  .top h1{font-size:19px} .bar{width:100px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Revision before the Test <small>English · Grade 7 · Units 1–4 (pp. 6–78)</small></h1>
+    <div class="total">Progress <div class="bar"><i id="totalBar"></i></div> <span id="totalTxt">0%</span></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+/* ================== CONTENT ================== */
+const UNITS = [
+{
+ id:"u1", short:"Unit 1", title:"In and Out of School", pages:"pp. 7–26", color:"var(--u1)",
+ topics:["Interests & hobbies","School clubs","Special days at school","Present Simple vs Present Continuous","Tag questions","Wh-questions"],
+ words:[["band","гурт"],["editor","редактор"],["lab","лабораторія"],["passion","пристрасть, захоплення"],["theory","теорія"],["extracurricular","позакласний"],["to collect","збирати, колекціонувати"],["to combine","поєднувати"],["to fit in","вписатися, підходити"],["anniversary","річниця"],["graduate","випускник"],["graduation","випускний"],["importance","важливість"],["knowledge","знання"],["spirit","дух"],["to dedicate","присвячувати"],["to vary","відрізнятися, бути різним"],["to have smth in common","мати щось спільне"],["to make a speech","виголошувати промову"],["event","подія"],["to be stuck in smth","застрягнути в чомусь"],["a bookworm","книголюб"],["a chatterbox","базіка"],["a dynamo","енерджайзер, дуже активна людина"],["a drama queen","дуже емоційна людина"],["a music addict","меломан"],["a computer / science geek","фанат комп'ютерів / науки"],["an art lover","любитель мистецтва"]],
+ rules:[
+  {t:"Present Simple vs Present Continuous", h:`
+   <table><tr><th>Present Simple (теперішній простий)</th><th>Present Continuous (теперішній тривалий)</th></tr>
+   <tr><td>Що буває <b>регулярно, завжди, зазвичай</b>.<br>Слова-підказки: <i>always, usually, often, every day, on Fridays</i></td><td>Що відбувається <b>прямо зараз</b>.<br>Слова-підказки: <i>now, right now, at the moment, Look!</i></td></tr>
+   <tr><td>I / you / we / they <b>dance</b><br>he / she / it <b>dances</b> (+s)</td><td>I <b>am</b> danc<b>ing</b><br>he / she / it <b>is</b> danc<b>ing</b><br>you / we / they <b>are</b> danc<b>ing</b></td></tr>
+   <tr><td>Tia <b>doesn't</b> talk. <b>Do</b> you dance?</td><td>Tia <b>isn't</b> talking. <b>Are</b> you dancing?</td></tr></table>
+   <div class="warn">⚠️ Дієслова «думки й почуттів» (mental verbs): <b>think, believe, remember, know, like, want</b> — <b>не</b> ставимо в Continuous.<br>✅ I <b>think</b> it is great. ❌ I am thinking it is great.</div>`},
+  {t:"Tag questions (розділові питання / «хвостики»)", h:`
+   <p>Ми додаємо короткий «хвостик» у кінці, щоб <b>перепитати, уточнити</b>: «…, так? / …, правда ж?»</p>
+   <p><b>Правило дзеркала:</b> речення <b>+</b> → хвостик <b>−</b>; речення <b>−</b> → хвостик <b>+</b>.</p>
+   <div class="ex">You like English, <u>don't you</u>? &nbsp;|&nbsp; She goes to the club, <u>doesn't she</u>? &nbsp;|&nbsp; We don't have music today, <u>do we</u>?</div>
+   <div class="ex">You are joking, <u>aren't you</u>? &nbsp;|&nbsp; It isn't raining, <u>is it</u>? &nbsp;|&nbsp; The kids are playing, <u>aren't they</u>?</div>
+   <div class="warn">⚠️ Виняток: I'm right, <b>aren't I</b>? (не «am not I»)</div>`},
+  {t:"Wh-questions (спеціальні питання)", h:`
+   <p><b>Present Simple:</b> питальне слово + <b>do/does</b> + хто + дієслово</p>
+   <div class="ex">What <b>do</b> you do for fun? &nbsp;|&nbsp; Where <b>does</b> your family live? &nbsp;|&nbsp; When <b>does</b> it start?</div>
+   <p><b>Present Continuous:</b> питальне слово + <b>am/is/are</b> + хто + дієслово<b>-ing</b></p>
+   <div class="ex">What <b>are</b> you do<b>ing</b>? &nbsp;|&nbsp; Why <b>is</b> Jill laugh<b>ing</b>? &nbsp;|&nbsp; Where <b>are</b> they hid<b>ing</b>?</div>
+   <div class="warn">⚠️ Питання <b>до підмета</b> (subject question) — коли питаємо «ХТО робить?»: без do/does!<br>✅ <b>Who draws?</b> ❌ Who does draw? &nbsp; ✅ <b>Who enjoys</b> tennis? — We do!</div>`}
+ ],
+ ex:[
+  {t:"Who is who?", hint:"Choose the right word for each person. (Вибери, хто це.)", type:"sel",
+   opts:["a bookworm","a chatterbox","a computer geek","a drama queen","a dynamo","a music addict","a science geek","an art lover"],
+   items:[{q:"someone who reads a lot",a:"a bookworm"},{q:"someone who talks a lot",a:"a chatterbox"},{q:"someone who is interested in computers",a:"a computer geek"},{q:"someone who is full of emotions",a:"a drama queen"},{q:"someone who is very active",a:"a dynamo"},{q:"someone who loves music",a:"a music addict"},{q:"someone who is crazy about science",a:"a science geek"},{q:"someone who paints something every week",a:"an art lover"}]},
+  {t:"Words for you", hint:"Choose the correct word to fill the gap.", type:"mc",
+   items:[
+    {q:"Ken plays the guitar in our school ___.",o:["band","lab","editor"],a:"band"},
+    {q:"Jackson is the new ___ of our school blog.",o:["editor","passion","theory"],a:"editor"},
+    {q:"My ___ is chemistry, so I spend hours in our lab!",o:["passion","anniversary","band"],a:"passion"},
+    {q:"It's easy to ___ if you share the same hobbies.",o:["fit in","vary","dedicate"],a:"fit in"},
+    {q:"I like to ___ my two hobbies: singing and dancing.",o:["combine","collect","deliver"],a:"combine"},
+    {q:"Mary ___ shells and goes to our Nature Club.",o:["collects","combines","earns"],a:"collects"},
+    {q:"Yesterday was our school's 100-year ___!",o:["anniversary","graduation","knowledge"],a:"anniversary"},
+    {q:"It's my last school year! I'm a ___!",o:["graduate","editor","chatterbox"],a:"graduate"},
+    {q:"This exhibition is ___ to Knowledge Day.",o:["dedicated","combined","collected"],a:"dedicated"},
+    {q:"Our headteacher always ___ on Knowledge Day.",o:["makes a speech","makes a mess","holds a speech"],a:"makes a speech"},
+    {q:"Traditions ___ from school to school.",o:["vary","fit in","belong"],a:"vary"},
+    {q:"One of Sam's ___ activities is playing table games.",o:["extracurricular","divorced","annual"],a:"extracurricular"}]},
+  {t:"Make, give, hold or perform?", hint:"Which verb goes with the word? (Яке дієслово підходить?)", type:"mc", shared:["make","give","hold","perform"],
+   items:[{q:"___ a concert",a:"hold"},{q:"___ a song",a:"perform"},{q:"___ decorations",a:"make"},{q:"___ smb a present",a:"give"},{q:"___ a competition",a:"hold"},{q:"___ a presentation",a:"make"},{q:"___ a dance",a:"perform"},{q:"___ the winners prizes",a:"give"},{q:"___ an exhibition",a:"hold"},{q:"___ a surprise",a:"make"},{q:"___ a play",a:"perform"},{q:"___ a game",a:"hold"}]},
+  {t:"Present Simple or Present Continuous?", hint:"Look for the key words: now, at the moment, every Friday, often…", type:"mc",
+   items:[
+    {q:"George ___ to this club very often.",o:["doesn't come","isn't coming"],a:"doesn't come"},
+    {q:"My classmates ___ to me at the moment.",o:["don't talk","aren't talking"],a:"aren't talking"},
+    {q:"They ___ there should be a big ceremony.",o:["believe","are believing"],a:"believe"},
+    {q:"I ___ ready for the school festival now.",o:["get","am getting"],a:"am getting"},
+    {q:"Daphne ___ meetings in the club every Friday.",o:["has","is having"],a:"has"},
+    {q:"We ___ a new theory at the moment.",o:["learn","are learning"],a:"are learning"},
+    {q:"Chuck ___ to the headmaster right now.",o:["talks","is talking"],a:"is talking"},
+    {q:"She ___ all the dates.",o:["remembers","is remembering"],a:"remembers"},
+    {q:"Jim usually ___ aerobics at 8 am.",o:["does","is doing"],a:"does"},
+    {q:"Look! Eddy ___ his best friend a surprise.",o:["gives","is giving"],a:"is giving"}]},
+  {t:"Tag questions", hint:"Choose the correct tag. Remember: + → −, − → +.", type:"mc",
+   items:[
+    {q:"You like English, ___?",o:["do you","don't you","aren't you"],a:"don't you"},
+    {q:"She goes to the club on Saturdays, ___?",o:["doesn't she","isn't she","does she"],a:"doesn't she"},
+    {q:"We don't have music lessons today, ___?",o:["do we","don't we","are we"],a:"do we"},
+    {q:"You are joking, ___?",o:["aren't you","don't you","are you"],a:"aren't you"},
+    {q:"It isn't raining right now, ___?",o:["is it","isn't it","does it"],a:"is it"},
+    {q:"I'm right, ___?",o:["aren't I","am not I","don't I"],a:"aren't I"},
+    {q:"Bill doesn't collect postcards, ___?",o:["does he","doesn't he","is he"],a:"does he"},
+    {q:"Jake is singing, ___?",o:["isn't he","doesn't he","is he"],a:"isn't he"},
+    {q:"Sam skates well, ___?",o:["doesn't he","isn't he","does he"],a:"doesn't he"},
+    {q:"Kelly isn't reading, ___?",o:["is she","isn't she","does she"],a:"is she"},
+    {q:"It sounds silly, ___?",o:["doesn't it","isn't it","does it"],a:"doesn't it"},
+    {q:"They don't give prizes, ___?",o:["do they","don't they","are they"],a:"do they"}]},
+  {t:"Build the question", hint:"Click the words in the correct order. Click a word again to take it back.", type:"order",
+   items:[{a:"What are you doing?"},{a:"Where does your family live?"},{a:"Who goes to the Drama Club?"},{a:"Why is Jill laughing?"},{a:"When do you have Graduation Day?"},{a:"What is Jane doing at the moment?"},{a:"Who are they talking to?"}]},
+  {t:"Question – answer", hint:"Match each question with its answer.", type:"sel",
+   opts:["Geography.","At the end of May.","I told her a joke.","To the classroom.","The experiment.","Jane does."],
+   items:[{q:"Which lesson begins at 10:30?",a:"Geography."},{q:"When do you have Graduation Day?",a:"At the end of May."},{q:"Why is Jill laughing?",a:"I told her a joke."},{q:"Where are you going?",a:"To the classroom."},{q:"What is Bill talking about?",a:"The experiment."},{q:"Who goes to the Drama Club?",a:"Jane does."}]}
+ ]
+},
+{
+ id:"u2", short:"Unit 2", title:"Do Your Chores", pages:"pp. 27–44", color:"var(--u2)",
+ topics:["Household chores","Household appliances","Past Simple: wh-questions","Past Continuous: wh-questions","switch on / turn off"],
+ words:[["chores","хатні справи"],["household duty","обов'язок по дому"],["garbage","сміття"],["divorced","розлучений"],["an only child","єдина дитина"],["to deliver","доставляти"],["to earn","заробляти"],["to save","заощаджувати"],["to split","ділити"],["to get on well","ладнати, мати добрі стосунки"],["confused","розгублений"],["to hoover","пилососити"],["to iron","прасувати"],["to wash up","мити посуд"],["to sweep / to mop the floor","підмітати / мити підлогу"],["to lay / clear the table","накривати / прибирати зі столу"],["to air the room","провітрювати кімнату"],["appliance","побутовий прилад"],["vacuum cleaner","пилосос"],["washing machine","пральна машина"],["dishwasher","посудомийна машина"],["microwave oven","мікрохвильовка"],["hairdryer","фен"],["electric saw","електропила"],["frying pan / pot / kettle","сковорідка / каструля / чайник"],["tablecloth","скатертина"],["a mess","безлад"],["to get upset","засмутитися"],["DIY (Do It Yourself)","«зроби сам» — ремонт власноруч"]],
+ rules:[
+  {t:"Past Simple: wh-questions (минулий простий час)", h:`
+   <p>Питаємо про те, що <b>вже сталося</b> (yesterday, last week, ago).</p>
+   <p>Формула: питальне слово + <b>did</b> + хто + дієслово <b>у початковій формі</b> (V1)</p>
+   <div class="ex">What <b>did</b> Mother <b>cook</b>? &nbsp;|&nbsp; Where <b>did</b> Mike <b>walk</b> the dog? &nbsp;|&nbsp; Why <b>did</b> he <b>go</b> to the shop?</div>
+   <div class="warn">⚠️ Після <b>did</b> — тільки V1: ✅ Did you <b>cook</b>? ❌ Did you cooked?</div>
+   <p>Якщо в реченні немає іншого дієслова — питаємо через <b>was / were</b>:</p>
+   <div class="ex">Where <b>were</b> you last Saturday? &nbsp;|&nbsp; Why <b>was</b> he late?</div>
+   <p><b>Питання до підмета</b> («Хто?», «Що сталося?») — <b>без did</b>, дієслово в V2:</p>
+   <div class="ex">Who <b>helped</b> you? &nbsp;|&nbsp; Who <b>swept</b> the floor? &nbsp;|&nbsp; What <b>happened</b>?</div>`},
+  {t:"Past Continuous: wh-questions (минулий тривалий час)", h:`
+   <p>Дія <b>тривала</b> в певний момент у минулому: <i>at 8 pm yesterday, at that time, while…</i></p>
+   <p>Формула: <b>was / were</b> + дієслово<b>-ing</b></p>
+   <div class="ex">I <b>was cleaning</b> my room while Dad <b>was washing</b> the car.</div>
+   <p>Питання: питальне слово + <b>was/were</b> + хто + V-ing</p>
+   <div class="ex">What <b>was</b> Dave <b>doing</b>? &nbsp;|&nbsp; Where <b>were</b> you <b>mopping</b> the floor?</div>
+   <p>До підмета: <b>Who was hoovering?</b> &nbsp; <b>What was making</b> that noise?</p>
+   <table><tr><th>was</th><td>I, he, she, it</td></tr><tr><th>were</th><td>you, we, they</td></tr></table>`},
+  {t:"Switch on / turn off", h:`
+   <p><b>switch on / turn on</b> — увімкнути; <b>switch off / turn off</b> — вимкнути (прилади, світло, воду, газ).</p>
+   <div class="ex">Switch on the washing machine. &nbsp;|&nbsp; Turn off the gas. &nbsp;|&nbsp; Turn off the water!</div>
+   <div class="warn">⚠️ Холодильник і двері — <b>close</b>: Close the fridge / the door.</div>`}
+ ],
+ ex:[
+  {t:"Chores: which verb?", hint:"Choose the verb that goes with the chore.", type:"sel",
+   opts:["do","make","sweep","mop","take out","feed","water","lay","dry","walk","air"],
+   items:[{q:"___ the washing-up",a:"do"},{q:"___ the floor (with a broom / віником)",a:"sweep"},{q:"___ the floor (with water / шваброю)",a:"mop"},{q:"___ the garbage",a:"take out"},{q:"___ a pet",a:"feed"},{q:"___ the plants",a:"water"},{q:"___ the bed",a:"make"},{q:"___ the table (before dinner)",a:"lay"},{q:"___ the dishes (with a towel)",a:"dry"},{q:"___ a dog",a:"walk"},{q:"___ the hoovering / the ironing",a:"do"},{q:"___ the room (open the window)",a:"air"}]},
+  {t:"Amanda's words", hint:"Match the words with their meanings.", type:"sel",
+   opts:["divorced","an only child","to earn","to deliver","to get on well","to save","confused","household chores","to split"],
+   items:[{q:"no longer husband and wife",a:"divorced"},{q:"a person who has no brothers or sisters",a:"an only child"},{q:"make money",a:"to earn"},{q:"bring something to people's homes",a:"to deliver"},{q:"have a friendly relationship",a:"to get on well"},{q:"not to spend, but keep money",a:"to save"},{q:"not understanding what's going on",a:"confused"},{q:"work you do at home to keep it clean",a:"household chores"},{q:"divide work between people",a:"to split"}]},
+  {t:"What do we use it for?", hint:"Choose the right appliance or kitchen item.", type:"mc",
+   items:[
+    {q:"We use a ___ for fast cooking or warming up food.",o:["microwave oven","toaster","kettle"],a:"microwave oven"},
+    {q:"We use an ___ for cutting wood.",o:["electric saw","hairdryer","iron"],a:"electric saw"},
+    {q:"We use a ___ for drying our hair.",o:["hairdryer","dishwasher","vacuum cleaner"],a:"hairdryer"},
+    {q:"We use a ___ for cleaning the floor and carpets.",o:["vacuum cleaner","washing machine","toaster"],a:"vacuum cleaner"},
+    {q:"We use a ___ for washing our clothes.",o:["washing machine","dishwasher","microwave oven"],a:"washing machine"},
+    {q:"We use a ___ to clean and dry the dishes.",o:["dishwasher","washing machine","kettle"],a:"dishwasher"},
+    {q:"Mum fries some eggs in a ___.",o:["frying pan","teapot","kettle"],a:"frying pan"},
+    {q:"My sister boils sausages in a small ___.",o:["pot","teapot","tablecloth"],a:"pot"},
+    {q:"When the water in the ___ boils, we make tea.",o:["kettle","frying pan","dishwasher"],a:"kettle"},
+    {q:"After breakfast Mum takes off the ___.",o:["tablecloth","teapot","toaster"],a:"tablecloth"}]},
+  {t:"Switch on or switch off?", hint:"Read and choose.", type:"mc",
+   items:[
+    {q:"When I want to wash up the dishes, I switch ___ the dishwasher.",o:["on","off"],a:"on"},
+    {q:"When the carpet is clean, my brother switches ___ the vacuum cleaner.",o:["on","off"],a:"off"},
+    {q:"When I want to sleep, I turn ___ the radio.",o:["on","off"],a:"off"},
+    {q:"When my mum wants to cook dinner, she turns ___ the gas cooker.",o:["on","off"],a:"on"},
+    {q:"___ the fridge, please!",o:["Close","Switch off"],a:"Close"},
+    {q:"___ the water! It's running!",o:["Turn off","Close"],a:"Turn off"}]},
+  {t:"Past Simple: correct or not?", hint:"Choose the correct question. (Лише одне питання правильне.)", type:"mc",
+   items:[
+    {q:"Breakfast yesterday:",o:["Did you cook breakfast yesterday?","Did you cooked breakfast yesterday?"],a:"Did you cook breakfast yesterday?"},
+    {q:"An hour ago:",o:["Where were you an hour ago?","Where did you an hour ago?"],a:"Where were you an hour ago?"},
+    {q:"Last weekend:",o:["Where did you go shopping last weekend?","Where do you go shopping last weekend?"],a:"Where did you go shopping last weekend?"},
+    {q:"Yesterday:",o:["Did you wash up yesterday?","Do you wash up yesterday?"],a:"Did you wash up yesterday?"},
+    {q:"When you were younger:",o:["Were you interested in cooking?","Are you interested in cooking when you were younger?"],a:"Were you interested in cooking?"},
+    {q:"The cat:",o:["Who fed the cat?","Who did feed the cat?"],a:"Who fed the cat?"},
+    {q:"The washing machine:",o:["What happened to the washing machine?","What did happen to the washing machine?"],a:"What happened to the washing machine?"},
+    {q:"Two days ago:",o:["Who washed the dirty clothes two days ago?","Who washes the dirty clothes two days ago?"],a:"Who washed the dirty clothes two days ago?"},
+    {q:"Last autumn:",o:["Who did the gardening last autumn?","Who does the gardening last autumn?"],a:"Who did the gardening last autumn?"}]},
+  {t:"Past Continuous", hint:"was or were? + V-ing", type:"mc",
+   items:[
+    {q:"What ___ Dave doing for an hour?",o:["was","were","did"],a:"was"},
+    {q:"Where ___ you mopping the floor?",o:["were","was","did"],a:"were"},
+    {q:"Who ___ hoovering at that time?",o:["was","were","did"],a:"was"},
+    {q:"Where were the children ___?",o:["eating","eat","ate"],a:"eating"},
+    {q:"Why ___ they washing the dishes?",o:["were","was","did"],a:"were"},
+    {q:"What was ___ that noise?",o:["making","make","made"],a:"making"},
+    {q:"At 8 pm yesterday I ___ TV.",o:["was watching","watched","am watching"],a:"was watching"},
+    {q:"I was cleaning my room while Dad ___ the car.",o:["was washing","washes","were washing"],a:"was washing"}]},
+  {t:"Build the question", hint:"Click the words in the correct order.", type:"order",
+   items:[{a:"Who washed the car?"},{a:"When did you clean it?"},{a:"Why was Pam tired?"},{a:"Which apron was dirty?"},{a:"What were you doing?"},{a:"Where was Rick hoovering?"},{a:"What was going on in the kitchen?"}]}
+ ]
+},
+{
+ id:"u3", short:"Unit 3", title:"Are You Ready to Cook?", pages:"pp. 45–62", color:"var(--u3)",
+ topics:["Kitchen items & appliances","Ways of cooking","Table manners","Present Perfect","Present Perfect: wh-questions"],
+ words:[["apron","фартух"],["chopping board","обробна дошка"],["grater","тертка"],["ladle","черпак, ополоник"],["oven gloves","прихватки"],["saucepan","каструля"],["whisk","вінчик"],["utensil","кухонне приладдя"],["device","пристрій"],["chopstick","паличка для їжі"],["to add","додавати"],["to bake","пекти (хліб, торт)"],["to roast","запікати (м'ясо, овочі)"],["to boil","варити, кип'ятити"],["to fry","смажити"],["to chop","дрібно нарізати"],["to stir","перемішувати (ложкою)"],["to blend","збивати (блендером)"],["to grate","терти"],["to squeeze","вичавлювати"],["to pour","наливати"],["to cool down","охолонути"],["to serve","подавати (їжу)"],["to expect","очікувати"],["to consider","розглядати, враховувати"],["respect","повага"],["canvas","полотно"],["to carve","вирізати (з овочів)"],["to hire","наймати"],["to promote","просувати, рекламувати"],["to wonder","цікавитися, дивуватися"],["sprig","гілочка (зелені)"],["fillet","філе"],["mixture","суміш"]],
+ rules:[
+  {t:"Present Perfect (теперішній доконаний час)", h:`
+   <p>Формула: <b>have / has + V3</b> (третя форма дієслова, past participle)</p>
+   <table><tr><th>I / you / we / they</th><td><b>have</b> (’ve) baked</td><td><b>haven't</b> baked</td></tr><tr><th>he / she / it</th><td><b>has</b> (’s) baked</td><td><b>hasn't</b> baked</td></tr></table>
+   <p><b>1. Результат важливий зараз</b> (зроблено — і це видно зараз):</p>
+   <div class="ex">I <b>have had</b> my lunch, so I'm not hungry. &nbsp;|&nbsp; Tom <b>has baked</b> a cake, so we have dessert.</div>
+   <p><b>2. Дія / період ще не закінчився</b> (for, since, how long, this week, this month):</p>
+   <div class="ex">This mixer <b>hasn't worked for</b> a long time. &nbsp;|&nbsp; We <b>have eaten</b> chicken three times <b>this week</b>.</div>
+   <p>Слова-підказки: <i>already, yet, just, ever, never, for, since</i>.</p>`},
+  {t:"Present Perfect: wh-questions", h:`
+   <p>Питальне слово + <b>have / has</b> + хто + <b>V3</b></p>
+   <div class="ex">What <b>have</b> you <b>made</b>? — A pie. &nbsp;|&nbsp; Where <b>has</b> she <b>gone</b>? — To the cafe.</div>
+   <p>До підмета: <b>Who has done</b> this? — Sam has.</p>
+   <div class="warn">⚠️ <b>When</b> з Present Perfect <b>не</b> вживаємо — тут уже точний час, тому Past Simple:<br>✅ When <b>did</b> he <b>leave</b>? ❌ When has he left?</div>`},
+  {t:"It is used to… (для чого предмет)", h:`
+   <div class="ex">A whisk <b>is used to</b> mix eggs. &nbsp;|&nbsp; Oven gloves <b>are used to</b> hold something hot.</div>
+   <p>Або простіше: <b>We use it to</b> boil water.</p>`}
+ ],
+ ex:[
+  {t:"Kitchen items", hint:"What is it used for? Choose the item.", type:"sel",
+   opts:["a whisk","a grater","oven gloves","a frying pan","a kettle","a teapot","an apron","a chopping board","a saucepan","a ladle"],
+   items:[{q:"… is used to mix eggs, cream, etc.",a:"a whisk"},{q:"… is used to grate food.",a:"a grater"},{q:"… are used to hold something hot.",a:"oven gloves"},{q:"… is used to fry food in it.",a:"a frying pan"},{q:"… is used to boil water in it.",a:"a kettle"},{q:"… is used to keep tea in it.",a:"a teapot"},{q:"… is used to keep yourself clean when cooking.",a:"an apron"},{q:"… is used to cut food on it.",a:"a chopping board"},{q:"… is used to boil food in it.",a:"a saucepan"},{q:"… is used to serve soup.",a:"a ladle"}]},
+  {t:"Electrical or not?", hint:"Does it need electricity?", type:"mc", shared:["Electrical","Non-electrical"],
+   items:[{q:"a bowl",a:"Non-electrical"},{q:"a blender",a:"Electrical"},{q:"a spoon",a:"Non-electrical"},{q:"a microwave",a:"Electrical"},{q:"a plate",a:"Non-electrical"},{q:"a fridge",a:"Electrical"},{q:"a glass",a:"Non-electrical"},{q:"a toaster",a:"Electrical"},{q:"a knife",a:"Non-electrical"},{q:"a mixer",a:"Electrical"},{q:"a coffee maker",a:"Electrical"},{q:"a fork",a:"Non-electrical"}]},
+  {t:"Ways of cooking", hint:"Match the verb with its meaning.", type:"sel",
+   opts:["to blend","to stir","to chop","to bake","to roast","to add","to boil","to fry","to grate","to squeeze"],
+   items:[{q:"to mix two or more ingredients with a whisk / in a blender",a:"to blend"},{q:"to mix ingredients with a spoon in a bowl",a:"to stir"},{q:"to cut something into small pieces with a knife",a:"to chop"},{q:"to cook cake, bread, etc. in an oven",a:"to bake"},{q:"to cook meat, vegetables, etc. in an oven",a:"to roast"},{q:"to put in another ingredient",a:"to add"},{q:"to cook something in hot water in a saucepan",a:"to boil"},{q:"to cook something, usually in oil, in a pan",a:"to fry"},{q:"to make small pieces of cheese with a grater",a:"to grate"},{q:"to press a lemon to get its juice",a:"to squeeze"}]},
+  {t:"In the kitchen", hint:"Choose the correct cooking verb.", type:"mc",
+   items:[
+    {q:"I'm going to ___ the onions on this board.",o:["chop","bake","pour"],a:"chop"},
+    {q:"They want to ___ a cake for Anita's birthday.",o:["bake","boil","squeeze"],a:"bake"},
+    {q:"Let's use this pan to ___ these vegetables.",o:["fry","bake","grate"],a:"fry"},
+    {q:"I need the oven to ___ this big chicken.",o:["roast","boil","stir"],a:"roast"},
+    {q:"___ some salt to the meat, please.",o:["Add","Chop","Boil"],a:"Add"},
+    {q:"Let's ___ some potatoes for the soup.",o:["boil","bake","blend"],a:"boil"},
+    {q:"Just ___ the lemon and pour its juice over here.",o:["squeeze","chop","roast"],a:"squeeze"},
+    {q:"___ the cheese in a bowl.",o:["Grate","Pour","Boil"],a:"Grate"}]},
+  {t:"Words for you", hint:"Table manners & Food Artist. Choose the correct word.", type:"mc",
+   items:[
+    {q:"In Asia ___ are the main device for eating.",o:["chopsticks","forks","ladles"],a:"chopsticks"},
+    {q:"Many people ___ you to have good manners at the table.",o:["expect","hire","carve"],a:"expect"},
+    {q:"It is important to ___ where and with whom you are having your meal.",o:["consider","promote","squeeze"],a:"consider"},
+    {q:"Everyone wants to be ___.",o:["respected","carved","hired"],a:"respected"},
+    {q:"Forks, knives and spoons are kitchen ___.",o:["utensils","canvases","sprigs"],a:"utensils"},
+    {q:"For a food artist, a plate is a ___.",o:["canvas","fillet","device"],a:"canvas"},
+    {q:"He ___ pumpkins, watermelons and other fruit.",o:["carves","wonders","expects"],a:"carves"},
+    {q:"People ___ him to decorate their tables.",o:["hire","respect","serve"],a:"hire"},
+    {q:"He uses the photos to ___ his work.",o:["promote","consider","pour"],a:"promote"},
+    {q:"Add a few ___ of oregano to this salad.",o:["sprigs","fillets","devices"],a:"sprigs"},
+    {q:"Let's prepare the salmon ___ together.",o:["fillet","sprigs","mixture"],a:"fillet"},
+    {q:"I ___ what it is like to be a chef these days.",o:["wonder","hire","carve"],a:"wonder"}]},
+  {t:"Irregular verbs: V3", hint:"Type the 3rd form (V3). Потрібна для Present Perfect і Passive!", type:"type",
+   items:[{q:"eat",a:["eaten"]},{q:"do",a:["done"]},{q:"see",a:["seen"]},{q:"be",a:["been"]},{q:"make",a:["made"]},{q:"break",a:["broken"]},{q:"have",a:["had"]},{q:"give",a:["given"]},{q:"write",a:["written"]},{q:"buy",a:["bought"]},{q:"take",a:["taken"]},{q:"choose",a:["chosen"]},{q:"wear",a:["worn"]},{q:"put",a:["put"]},{q:"leave",a:["left"]},{q:"lose",a:["lost"]}]},
+  {t:"Present Perfect: form", hint:"have or has? + V3", type:"mc",
+   items:[
+    {q:"Ricky ___ the whisk.",o:["has lost","have lost","has lose"],a:"has lost"},
+    {q:"My dogs ___ anything yet.",o:["haven't eaten","hasn't eaten","haven't ate"],a:"haven't eaten"},
+    {q:"I ___ all of my tasks already.",o:["have done","has done","have did"],a:"have done"},
+    {q:"We ___ each other for years.",o:["haven't seen","haven't saw","hasn't seen"],a:"haven't seen"},
+    {q:"Sally ___ on holiday this summer.",o:["hasn't been","haven't been","hasn't be"],a:"hasn't been"},
+    {q:"Liz ___ 3 eggs for this salad.",o:["has boiled","have boiled","has boil"],a:"has boiled"},
+    {q:"Tim ___ as a chef for a long time.",o:["has worked","have worked","is worked"],a:"has worked"},
+    {q:"The fish ___ yet.",o:["hasn't cooled down","haven't cooled down","didn't cooled down"],a:"hasn't cooled down"}]},
+  {t:"Result or unfinished time?", hint:"Why is the Present Perfect used here?", type:"mc", shared:["Result","Unfinished time"],
+   items:[{q:"Joe has used that oven for ten years.",a:"Unfinished time"},{q:"Jack has made a mess in the kitchen.",a:"Result"},{q:"I have been to this cafe twice this month.",a:"Unfinished time"},{q:"They're not thirsty because they've had some water.",a:"Result"},{q:"Ed has baked some biscuits. Let's try them!",a:"Result"},{q:"My granny has kept true to this recipe for years.",a:"Unfinished time"}]},
+  {t:"Present Perfect or Past Simple?", hint:"Remember: WHEN → Past Simple!", type:"mc",
+   items:[
+    {q:"When ___ he leave? — At 5 pm.",o:["did","has"],a:"did"},
+    {q:"What ___ you made? — A pie.",o:["have","did"],a:"have"},
+    {q:"Who ___ eaten my chocolate bar? — Tod has.",o:["has","have"],a:"has"},
+    {q:"Where ___ she gone? — To the cafe.",o:["has","did"],a:"has"},
+    {q:"When ___ you buy this blender?",o:["did","have"],a:"did"},
+    {q:"Which blender ___ broken down? — This one.",o:["has","have"],a:"has"}]},
+  {t:"Build the question", hint:"Click the words in the correct order.", type:"order",
+   items:[{a:"Where have you been?"},{a:"Who has made this salad?"},{a:"What has she baked?"},{a:"Why have you broken it?"},{a:"Which glass has fallen down?"},{a:"How long have they used that toaster?"}]}
+ ]
+},
+{
+ id:"u4", short:"Unit 4", title:"Traditions… Traditions…", pages:"pp. 63–78", color:"var(--u4)",
+ topics:["Dates","Holidays & symbols","New Year around the world","Present Simple Passive","Passive: wh-questions"],
+ words:[["culture","культура"],["tradition","традиція"],["to define","визначати"],["to include","включати"],["to link","пов'язувати"],["to relate to","стосуватися"],["to belong","належати"],["to receive","отримувати"],["common","поширений"],["goodness","доброта"],["eve","переддень (свята)"],["mass","меса, церковна служба"],["midnight","північ (00:00)"],["coal","вугілля"],["to represent","символізувати, представляти"],["to smash","розбивати"],["according to","згідно з"],["evergreen","вічнозелений"],["cracker","хлопавка"],["fireplace","камін"],["to fill","наповнювати"],["Hogmanay","Хогманей (Новий рік у Шотландії)"],["Boxing Day","День подарунків (26 грудня)"],["Lent","Великий піст"],["to give up smth","відмовитися від чогось"],["settler","поселенець"],["to survive","вижити"],["blessing","благословення"],["cranberry","журавлина"],["New Year's resolution","новорічна обіцянка собі"]],
+ rules:[
+  {t:"Dates (як читати дати)", h:`
+   <p>Пишемо: <b>10 May</b> &nbsp;→&nbsp; кажемо: <b>the tenth of May</b> (порядковий числівник!)</p>
+   <div class="ex">His birthday is <b>on the tenth of May</b>. &nbsp;|&nbsp; The party is <b>on the thirty-first of May</b>.</div>
+   <p>Складні порядкові: <b>first, second, third, fifth, ninth, twelfth, twentieth, twenty-first, twenty-second</b>.</p>
+   <p><b>Роки:</b></p>
+   <table><tr><td>1995</td><td>nineteen ninety-five (ділимо на дві пари)</td></tr><tr><td>1787</td><td>seventeen eighty-seven</td></tr><tr><td>2002</td><td>two thousand and two</td></tr><tr><td>2017</td><td>two thousand and seventeen</td></tr></table>
+   <p>Дата + день: <b>on</b> (on the first of January); місяць / рік: <b>in</b> (in May, in 1995).</p>`},
+  {t:"Active and Passive Voice (активний і пасивний стан)", h:`
+   <p><b>Active</b> — підмет <u>сам</u> робить дію: People <b>use</b> flour, eggs and milk to make pancakes.</p>
+   <p><b>Passive</b> — дію робять <u>над</u> підметом: Pancakes <b>are made</b> of flour, eggs and milk.</p>
+   <p>Формула Present Simple Passive: <b>am / is / are + V3</b></p>
+   <div class="ex">This holiday <b>is celebrated</b> in many countries. &nbsp;|&nbsp; Presents <b>are given</b> to friends.</div>
+   <p>Хто робить дію — через <b>by</b>: The website is visited <b>by</b> lots of people.</p>
+   <p><b>Як перетворити Active → Passive (3 кроки):</b></p>
+   <table><tr><th>1</th><td>Беремо <b>об'єкт</b> (те, над чим дія) і ставимо на початок</td><td><i>Children write <u>cards</u>.</i> → <u>Cards</u> …</td></tr>
+   <tr><th>2</th><td>Додаємо <b>is / are</b> + <b>V3</b></td><td>Cards <b>are written</b> …</td></tr>
+   <tr><th>3</th><td>Якщо треба — <b>by</b> + хто</td><td>Cards are written <b>by children</b>.</td></tr></table>`},
+  {t:"Passive: questions", h:`
+   <p>Загальні: <b>Is / Are</b> + підмет + V3?</p>
+   <div class="ex">Is dinner cooked in the evening? — Yes, it is. &nbsp;|&nbsp; Are presents put in boxes? — Yes, they are.</div>
+   <p>Спеціальні: питальне слово + <b>is / are</b> + підмет + V3?</p>
+   <div class="ex">What is it called? — Boxing Day. &nbsp;|&nbsp; When are the decorations made? — Before the holidays.</div>
+   <div class="ex">By whom are presents given? — By family and friends. &nbsp;|&nbsp; Whose presents are packed? — Theirs.</div>`}
+ ],
+ ex:[
+  {t:"Say the date", hint:"How do we say these dates in English?", type:"mc",
+   items:[
+    {q:"22 Nov. 1925",o:["the twenty-second of November, nineteen twenty-five","the twenty-two of November, nineteen twenty-five","the twenty-second November, one thousand nine hundred twenty-five"],a:"the twenty-second of November, nineteen twenty-five"},
+    {q:"1 Jan. 2013",o:["the first of January, two thousand and thirteen","the one of January, twenty thirteen hundred","the first of January, two thousand thirty"],a:"the first of January, two thousand and thirteen"},
+    {q:"12 Jul. 1787",o:["the twelfth of July, seventeen eighty-seven","the twelveth of July, seventeen eighty-seven","the twelve of July, one seven eight seven"],a:"the twelfth of July, seventeen eighty-seven"},
+    {q:"21 Mar. 1968",o:["the twenty-first of March, nineteen sixty-eight","the twenty-one of March, nineteen sixty-eight","the twenty-first of March, nineteen eighty-six"],a:"the twenty-first of March, nineteen sixty-eight"},
+    {q:"4 Oct. 2002",o:["the fourth of October, two thousand and two","the four of October, twenty two","the fourth of October, two thousand and twenty"],a:"the fourth of October, two thousand and two"},
+    {q:"5 Sep. 1011",o:["the fifth of September, ten eleven","the fiveth of September, ten eleven","the fifth of September, one thousand eleven hundred"],a:"the fifth of September, ten eleven"}]},
+  {t:"Holidays and dates", hint:"When is it?", type:"sel",
+   opts:["1 January","14 February","24 December","25 December","26 December","31 December","between 21 January and 19 February"],
+   items:[{q:"New Year's Day",a:"1 January"},{q:"St Valentine's Day",a:"14 February"},{q:"Christmas Eve",a:"24 December"},{q:"Christmas Day",a:"25 December"},{q:"Boxing Day",a:"26 December"},{q:"New Year's Eve / Hogmanay",a:"31 December"},{q:"Chinese New Year",a:"between 21 January and 19 February"}]},
+  {t:"Traditions around the world", hint:"Where do people do this?", type:"sel",
+   opts:["Spain","Denmark","Scotland","China","Colombia","Poland","Australia","Syria","Bolivia","England","Wales","the USA"],
+   items:[{q:"People eat 12 grapes at midnight.",a:"Spain"},{q:"People smash plates on their neighbours' doorstep.",a:"Denmark"},{q:"A tall, dark-haired man with a piece of coal brings good luck ('first-footing').",a:"Scotland"},{q:"People paint their front door red and hide their knives.",a:"China"},{q:"People carry a suitcase around on 31 December.",a:"Colombia"},{q:"Spiders and spider webs are Christmas tree decorations.",a:"Poland"},{q:"Santa arrives by boat; Christmas is on the beach.",a:"Australia"},{q:"Children receive presents from the smallest camel.",a:"Syria"},{q:"People bring cocks to midnight mass.",a:"Bolivia"},{q:"Men dance Morris dance with bells around their legs.",a:"England"},{q:"Hot-cross buns are eaten at Easter.",a:"Wales"},{q:"People eat roast turkey with cranberry sauce on Thanksgiving.",a:"the USA"}]},
+  {t:"Words for you", hint:"Choose the correct word.", type:"mc",
+   items:[
+    {q:"The 40-day period before Easter is called ___.",o:["Lent","Hogmanay","Boxing Day"],a:"Lent"},
+    {q:"___ is the name of New Year's Eve in Scotland.",o:["Hogmanay","Lent","Mass"],a:"Hogmanay"},
+    {q:"Cultures help ___ who we are and where we belong.",o:["define","smash","survive"],a:"define"},
+    {q:"Each of the 12 grapes ___ good luck for one month of the year.",o:["represents","receives","belongs"],a:"represents"},
+    {q:"At the stroke of ___ people welcome the new year.",o:["midnight","coal","eve"],a:"midnight"},
+    {q:"The Indians helped the Pilgrims ___ the dreadful winter.",o:["survive","define","fill"],a:"survive"},
+    {q:"Tradition ___ to an event, an activity or behaviour.",o:["relates","repeats","receives"],a:"relates"},
+    {q:"Culture can ___ music, clothing and culinary traditions.",o:["include","belong","smash"],a:"include"},
+    {q:"The tradition of decorating a Christmas tree ___ to Germans.",o:["belongs","represents","relates"],a:"belongs"},
+    {q:"On Boxing Day people give and ___ presents.",o:["receive","survive","define"],a:"receive"},
+    {q:"A decorated ___ tree is a symbol of Christmas.",o:["evergreen","common","shiny"],a:"evergreen"},
+    {q:"___ the 'first-footing' tradition, a dark-haired man brings good luck.",o:["According to","Instead of","Because"],a:"According to"},
+    {q:"During Lent many people ___ sweets.",o:["give up","fill","smash"],a:"give up"},
+    {q:"In Denmark people ___ plates on their neighbours' doorstep.",o:["smash","carve","represent"],a:"smash"}]},
+  {t:"Present Simple Passive", hint:"is / are + V3", type:"mc",
+   items:[
+    {q:"Pancakes ___ of flour, eggs and milk.",o:["are made","is made","are make"],a:"are made"},
+    {q:"This holiday ___ in many countries.",o:["is celebrated","are celebrated","celebrates"],a:"is celebrated"},
+    {q:"The website ___ by lots of people.",o:["is visited","are visited","visits"],a:"is visited"},
+    {q:"Very strong tea with milk ___ 'English tea'.",o:["is called","are called","calls"],a:"is called"},
+    {q:"Christmas cards ___ by children.",o:["are written","are wrote","is written"],a:"are written"},
+    {q:"Easter baskets ___ with cakes and painted eggs.",o:["are filled","is filled","are fill"],a:"are filled"},
+    {q:"Fancy costumes ___ at Halloween.",o:["are worn","are weared","is worn"],a:"are worn"},
+    {q:"Presents ___ by Santa Claus in the USA.",o:["are brought","are bringed","is brought"],a:"are brought"}]},
+  {t:"Active → Passive", hint:"Choose the correct passive sentence.", type:"mc",
+   items:[
+    {q:"Children make gifts and cards for their mothers.",o:["Gifts and cards are made for mothers by children.","Gifts and cards is made for mothers by children.","Children are made gifts and cards."],a:"Gifts and cards are made for mothers by children."},
+    {q:"They decorate evergreen trees with lights.",o:["Evergreen trees are decorated with lights.","Evergreen trees decorate with lights.","Evergreen trees is decorated with lights."],a:"Evergreen trees are decorated with lights."},
+    {q:"They give presents to relatives and friends.",o:["Presents are given to relatives and friends.","Presents are gave to relatives and friends.","Presents give to relatives and friends."],a:"Presents are given to relatives and friends."},
+    {q:"People honour her with candles and parades.",o:["She is honoured with candles and parades.","Her is honoured with candles and parades.","She are honoured with candles and parades."],a:"She is honoured with candles and parades."},
+    {q:"In Italy they also celebrate her day.",o:["Her day is also celebrated in Italy.","Her day also celebrates in Italy.","Her day are also celebrated in Italy."],a:"Her day is also celebrated in Italy."},
+    {q:"In Sweden, an elf brings gifts for kids.",o:["In Sweden, gifts for kids are brought by an elf.","In Sweden, gifts for kids is brought by an elf.","In Sweden, an elf is brought gifts."],a:"In Sweden, gifts for kids are brought by an elf."}]},
+  {t:"Passive questions", hint:"Choose the missing words.", type:"mc",
+   items:[
+    {q:"___ dinner cooked in the evening? — Yes, it is.",o:["Is","Are","Does"],a:"Is"},
+    {q:"___ presents put in boxes? — Yes, they are.",o:["Are","Is","Do"],a:"Are"},
+    {q:"Is the floor mopped? — Yes, ___. It's clean now.",o:["it is","it does","they are"],a:"it is"},
+    {q:"Are the lights fixed? — No, ___. They don't work.",o:["they aren't","it isn't","they don't"],a:"they aren't"},
+    {q:"___ are presents given? — By family and friends.",o:["By whom","Whose","Which"],a:"By whom"},
+    {q:"___ presents are packed? — Theirs.",o:["Whose","Who","By whom"],a:"Whose"},
+    {q:"When ___ Christmas celebrated? — On 25th December.",o:["is","are","does"],a:"is"},
+    {q:"What ___ they made of? — Of paper.",o:["are","is","do"],a:"are"}]},
+  {t:"Build the question", hint:"Click the words in the correct order.", type:"order",
+   items:[{a:"Who is invited?"},{a:"Where is it celebrated?"},{a:"Which clothes are worn?"},{a:"By whom is this written?"},{a:"Why are surprises made?"},{a:"When is Christmas celebrated?"}]}
+ ]
+}
+];
+
+const FINAL = {id:"fin", short:"Mini Test", title:"Mini Test: Units 1–4", pages:"20 questions", color:"var(--u5)",
+ ex:[{t:"Check yourself", hint:"One try for each question! (Одна спроба на кожне питання.)", type:"mc", final:true,
+  items:[
+   {q:"Look! Tom ___ the floor.",o:["is sweeping","sweeps","swept"],a:"is sweeping"},
+   {q:"My sister ___ the plants every Sunday.",o:["waters","is watering","water"],a:"waters"},
+   {q:"I ___ hobbies are fun.",o:["believe","am believing","believes"],a:"believe"},
+   {q:"You don't like cooking, ___?",o:["do you","don't you","are you"],a:"do you"},
+   {q:"I'm late, ___?",o:["aren't I","am not I","don't I"],a:"aren't I"},
+   {q:"My brother talks a lot. He is a real ___.",o:["chatterbox","bookworm","dynamo"],a:"chatterbox"},
+   {q:"The school band ___ many songs on Knowledge Day.",o:["performs","holds","makes"],a:"performs"},
+   {q:"___ washed the dishes yesterday? — Ann did.",o:["Who","Who did","What did"],a:"Who"},
+   {q:"Where ___ you last Saturday?",o:["were","did","was"],a:"were"},
+   {q:"What ___ Mum doing at 7 pm yesterday?",o:["was","did","were"],a:"was"},
+   {q:"Mum does the cooking, and I take out the ___.",o:["garbage","hoovering","ironing"],a:"garbage"},
+   {q:"Please, switch ___ the vacuum cleaner. The carpet is clean now.",o:["off","on","up"],a:"off"},
+   {q:"I ___ my homework already.",o:["have done","has done","have did"],a:"have done"},
+   {q:"When ___ you buy this blender?",o:["did","have","has"],a:"did"},
+   {q:"A ___ is used to grate cheese.",o:["grater","ladle","whisk"],a:"grater"},
+   {q:"Let's ___ the chicken in the oven.",o:["roast","boil","squeeze"],a:"roast"},
+   {q:"Christmas ___ on the 25th of December.",o:["is celebrated","celebrates","are celebrated"],a:"is celebrated"},
+   {q:"These decorations ___ by Tim.",o:["are made","is made","made"],a:"are made"},
+   {q:"How do we say 1995?",o:["nineteen ninety-five","one thousand ninety-five","nineteen and ninety-five"],a:"nineteen ninety-five"},
+   {q:"31 December is New Year's ___.",o:["Eve","Day","Mass"],a:"Eve"}]}]
+};
+
+/* ================== ENGINE ================== */
+const state = {}; // exKey -> {correct, total, done}
+const ALL = [...UNITS, FINAL];
+ALL.forEach(u=>u.ex.forEach((e,i)=>{state[u.id+"-"+i]={correct:0,total:e.items.length,done:0}}));
+
+const $ = (s,el=document)=>el.querySelector(s);
+const h = (tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}if(html)e.innerHTML=html;return e};
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const blankify = s=>s.replace(/___/g,'<span class="blank">?</span>');
+const norm = s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+
+let current = "home";
+
+function buildNav(){
+  const nav=$("#nav"); nav.innerHTML="";
+  const tabs=[{id:"home",short:"Start"},...ALL];
+  tabs.forEach(t=>{
+    const b=h("button",{class:current===t.id?"on":""},t.short+(t.id!=="home"?`<span id="nv-${t.id}"></span>`:""));
+    b.onclick=()=>go(t.id); nav.appendChild(b);
+  });
+  updateScores();
+}
+function go(id){current=id;buildNav();render();window.scrollTo({top:0,behavior:"smooth"})}
+
+function updateScores(){
+  let c=0,t=0,d=0;
+  ALL.forEach(u=>{
+    let uc=0,ut=0,ud=0;
+    u.ex.forEach((e,i)=>{const s=state[u.id+"-"+i];uc+=s.correct;ut+=s.total;ud+=s.done});
+    if(u.id!=="fin"){c+=uc;t+=ut;d+=ud}
+    const el=document.getElementById("nv-"+u.id); if(el) el.textContent=ud?`${uc}/${ut}`:"";
+  });
+  const p=t?Math.round(d/t*100):0;
+  $("#totalBar").style.width=p+"%"; $("#totalTxt").textContent=p+"% done";
+}
+function exScore(key){
+  const s=state[key]; const el=document.getElementById("sc-"+key);
+  if(el) el.textContent=s.done?`${s.correct} / ${s.total}`:`0 / ${s.total}`;
+  updateScores();
+  if(key.startsWith("fin")&&s.done===s.total) showFinal();
+}
+
+const pages={};
+function render(){
+  const main=$("#main");
+  [...main.children].forEach(c=>c.style.display="none");
+  const u=ALL.find(x=>x.id===current);
+  document.documentElement.style.setProperty("--acc",u?u.color:"var(--u0)");
+  if(!pages[current]){const m=h("section");main.appendChild(m);pages[current]=m;
+    if(current==="home") renderHome(m); else renderUnit(m,u);}
+  pages[current].style.display="";
+}
+function renderUnit(m,u){
+  const hero=h("div",{class:"hero"},`<h2>${u.title}</h2><p>${u.short} · ${u.pages}</p>`);
+  if(u.topics){const c=h("div",{class:"chips"});u.topics.forEach(t=>c.appendChild(h("span",{class:"chip"},t)));hero.appendChild(c)}
+  m.appendChild(hero);
+  if(u.words){
+    const d=h("details",{},`<summary><span class="tag">Words</span> Word bank — key words of the unit</summary>`);
+    const w=h("div",{class:"words"}); u.words.forEach(([en,ua])=>w.appendChild(h("div",{},`<b>${en}</b><span>${ua}</span>`)));
+    d.appendChild(w); m.appendChild(d);
+  }
+  (u.rules||[]).forEach(r=>{
+    const d=h("details",{},`<summary><span class="tag">Rule</span> ${r.t}</summary><div class="rule">${r.h}</div>`);
+    m.appendChild(d);
+  });
+  u.ex.forEach((e,i)=>m.appendChild(renderEx(u,e,i)));
+  if(u.id==="fin"){m.appendChild(h("div",{class:"result",id:"finRes"}))}
+  const idx=ALL.indexOf(u);
+  const nx=h("div",{class:"toTop"});
+  if(idx<ALL.length-1){const b=h("button",{class:"btn"},`Next: ${ALL[idx+1].short} →`);b.onclick=()=>go(ALL[idx+1].id);nx.appendChild(b)}
+  m.appendChild(nx);
+}
+
+function renderHome(m){
+  document.documentElement.style.setProperty("--acc","var(--u0)");
+  m.appendChild(h("div",{class:"hero"},`<h2>Let's revise Units 1–4! 💪</h2><p>Повторюємо все, що вивчили з 6 по 78 сторінку підручника: слова, граматику, правила.</p><p>Обери розділ, прочитай правило (<b>Rule</b>), повтори слова (<b>Words</b>) і виконай вправи. Наприкінці — <b>Mini Test</b>.</p>`));
+  const g=h("div",{class:"home-grid"});
+  ALL.forEach(u=>{
+    const c=h("div",{class:"ucard",style:`border-top-color:${u.color}`},`<div class="pg" style="color:${u.color}">${u.short} · ${u.pages}</div><h3>${u.title}</h3><p>${u.topics?u.topics.join(" · "):"20 questions from all four units. Check yourself!"}</p>`);
+    c.onclick=()=>go(u.id); g.appendChild(c);
+  });
+  m.appendChild(g);
+  m.appendChild(h("div",{class:"tips"},`<b>How to work 📝</b><ul>
+   <li>Вправи з кнопками перевіряються одразу — зелений ✅ правильно, червоний ❌ помилка.</li>
+   <li>У вправах зі списками, введенням слова та побудовою питань натисни <b>Check</b>.</li>
+   <li>Помилився? Натисни <b>Try again</b> і зроби ще раз.</li>
+   <li>Твій прогрес видно вгорі сторінки.</li></ul>`));
+}
+
+function renderEx(u,e,i){
+  const key=u.id+"-"+i;
+  const card=h("div",{class:"ex-card"});
+  card.appendChild(h("div",{class:"ex-head"},`<h3><span class="n">${i+1}</span>${e.t}</h3><span class="score" id="sc-${key}">0 / ${e.items.length}</span>`));
+  card.appendChild(h("div",{class:"hint"},e.hint));
+  const list=h("div"); card.appendChild(list);
+  const btns=h("div",{class:"btns"});
+  const fill=()=>{
+    list.innerHTML=""; state[key]={correct:0,total:e.items.length,done:0}; exScore(key);
+    if(e.type==="mc") mc(list,e,key);
+    if(e.type==="sel") sel(list,e,key,btns);
+    if(e.type==="type") typ(list,e,key,btns);
+    if(e.type==="order") ord(list,e,key,btns);
+  };
+  card.appendChild(btns);
+  const reset=h("button",{class:"btn ghost"},"↺ Try again"); reset.onclick=()=>{btns.querySelectorAll(".chk,.shw").forEach(b=>b.remove());fill()};
+  btns.appendChild(reset);
+  fill();
+  return card;
+}
+
+function row(list,n,inner){const r=h("div",{class:"item"});r.appendChild(h("div",{class:"num"},n+"."));const b=h("div",{class:"body"});if(inner)b.innerHTML=inner;r.appendChild(b);list.appendChild(r);return b}
+
+function mc(list,e,key){
+  e.items.forEach((it,n)=>{
+    const b=row(list,n+1,`<div class="q">${blankify(it.q)}</div>`);
+    const box=h("div",{class:"opts"});
+    const opts=e.shared?e.shared:shuffle(it.o);
+    opts.forEach(o=>{
+      const btn=h("button",{class:"opt"},o);
+      btn.onclick=()=>{
+        const s=state[key]; s.done++;
+        box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add("right")});
+        if(o===it.a){s.correct++;const bl=b.querySelector(".blank");if(bl){bl.textContent=o;bl.style.color="var(--ok)";bl.style.borderColor="var(--ok)"}}
+        else btn.classList.add("wrong");
+        exScore(key);
+      };
+      box.appendChild(btn);
+    });
+    b.appendChild(box);
+  });
+}
+
+function addCheck(btns,key,checkFn,showFn){
+  btns.querySelectorAll(".chk,.shw").forEach(b=>b.remove());
+  const c=h("button",{class:"btn chk"},"✔ Check");
+  c.onclick=()=>{checkFn();c.remove();
+    const s=h("button",{class:"btn ghost shw"},"👁 Show answers");s.onclick=()=>{showFn();s.remove()};btns.appendChild(s)};
+  btns.prepend(c);
+}
+
+function sel(list,e,key,btns){
+  const sels=[];
+  e.items.forEach((it,n)=>{
+    const b=row(list,n+1,`<div class="q">${blankify(it.q)}</div>`);
+    const s=h("select"); s.appendChild(h("option",{value:""},"— choose —"));
+    shuffle(e.opts).forEach(o=>s.appendChild(h("option",{value:o},o)));
+    b.appendChild(s); sels.push([s,it,b]);
+  });
+  addCheck(btns,key,()=>{
+    const st=state[key]; st.correct=0; st.done=st.total;
+    sels.forEach(([s,it])=>{s.disabled=true;if(s.value===it.a){st.correct++;s.classList.add("right-f")}else s.classList.add("wrong-f")});
+    exScore(key);
+  },()=>sels.forEach(([s,it,b])=>{if(s.value!==it.a)b.appendChild(h("span",{class:"fix"},"✔ "+it.a))}));
+}
+
+function typ(list,e,key,btns){
+  const ins=[];
+  const grid=h("div",{style:"display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px"});
+  list.appendChild(grid);
+  e.items.forEach((it,n)=>{
+    const b=row(grid,n+1,`<div class="q" style="margin-bottom:4px">${it.q} → </div>`);
+    const inp=h("input",{type:"text",autocomplete:"off",spellcheck:"false",placeholder:"V3"});
+    inp.style.minWidth="0";inp.style.width="100%";
+    inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){const nx=ins[n+1];if(nx)nx[0].focus()}});
+    b.appendChild(inp); ins.push([inp,it,b]);
+  });
+  addCheck(btns,key,()=>{
+    const st=state[key]; st.correct=0; st.done=st.total;
+    ins.forEach(([inp,it])=>{inp.disabled=true;if(it.a.map(norm).includes(norm(inp.value))){st.correct++;inp.classList.add("right-f")}else inp.classList.add("wrong-f")});
+    exScore(key);
+  },()=>ins.forEach(([inp,it,b])=>{if(!it.a.map(norm).includes(norm(inp.value)))b.appendChild(h("span",{class:"fix"},"✔ "+it.a[0]))}));
+}
+
+function ord(list,e,key,btns){
+  const rows=[];
+  e.items.forEach((it,n)=>{
+    const words=it.a.replace(/\?$/,"").split(" ");
+    let mix=shuffle(words); let guard=0; while(mix.join(" ")===words.join(" ")&&guard++<10) mix=shuffle(words);
+    const b=row(list,n+1);
+    const line=h("div",{class:"line"}); const pool=h("div",{class:"pool"});
+    const q=h("span",{style:"font-weight:900;color:var(--muted);margin-left:auto;padding-right:6px"},"?");
+    line.appendChild(q);
+    mix.forEach(w=>{
+      const c=h("button",{class:"w"},w);
+      c.onclick=()=>{if(line.dataset.lock)return; if(c.parentNode===pool){line.insertBefore(c,q)}else{pool.appendChild(c)}};
+      pool.appendChild(c);
+    });
+    b.appendChild(line); b.appendChild(pool); rows.push([line,it,b]);
+  });
+  addCheck(btns,key,()=>{
+    const st=state[key]; st.correct=0; st.done=st.total;
+    rows.forEach(([line,it])=>{line.dataset.lock=1;
+      const got=[...line.querySelectorAll(".w")].map(x=>x.textContent).join(" ")+"?";
+      if(norm(got)===norm(it.a)){st.correct++;line.classList.add("right-f")}else line.classList.add("wrong-f")});
+    exScore(key);
+  },()=>rows.forEach(([line,it,b])=>{if(line.classList.contains("wrong-f"))b.appendChild(h("span",{class:"fix"},"✔ "+it.a))}));
+}
+
+function showFinal(){
+  const s=state["fin-0"]; const r=$("#finRes"); if(!r)return;
+  const g=Math.max(1,Math.round(s.correct/s.total*12));
+  const msg=s.correct>=18?"Excellent! You are ready for the test! 🏆":s.correct>=14?"Good job! Revise the rules where you made mistakes. 👍":s.correct>=10?"Not bad! Read the rules again and try once more. 📘":"Go back to the units, read the rules and do the exercises again. 💪";
+  r.innerHTML=`<div class="big">${s.correct} / ${s.total}</div><p style="font-size:20px;font-weight:800;margin:10px 0 4px">≈ ${g} / 12</p><p>${msg}</p>`;
+  r.style.display="block"; r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+buildNav(); render();
+</script>
+</body>
+</html>
